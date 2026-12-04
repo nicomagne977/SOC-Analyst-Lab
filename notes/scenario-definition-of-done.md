@@ -32,5 +32,5 @@ A scenario is marked **✅ Complete** in the main [README](../README.md) only wh
 | Scenario | Remaining work |
 |----------|----------------|
 | 01 — SSH Brute Force | Commit `detection/elastic_rule.ndjson` (referenced in the README) |
-| 02 — Phishing + Malware | Attack script in `attack/`, detection rule, `logs/network_capture.md`, incident report |
+| 02 — Phishing + Malware | Attack script in `attack/`, `logs/network_capture.md` |
 | 03 — Lateral Movement | Attack script, sample logs, detection rule, move queries to `detection/kibana_queries.md`, incident report |
