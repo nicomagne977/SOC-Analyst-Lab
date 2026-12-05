@@ -1,0 +1,231 @@
+{
+  "name": "SOC Analyst Lab — detection coverage",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques covered by the SOC Analyst Lab scenarios. Generated from the Scenarios table of README.md by tools/build_navigator_layer.py — do not edit by hand. https://github.com/nicomagne977/SOC-Analyst-Lab",
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "max",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false,
+    "expandedSubtechniques": "annotated"
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1003",
+      "score": 1,
+      "color": "#fcdf4f",
+      "comment": "Scenario 03 — Lateral Movement + Privilege Escalation (scenario in progress): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/03-lateral-movement",
+      "enabled": true,
+      "links": [
+        {
+          "label": "Scenario 03 — Lateral Movement + Privilege Escalation",
+          "url": "https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/03-lateral-movement"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1018",
+      "score": 1,
+      "color": "#fcdf4f",
+      "comment": "Scenario 03 — Lateral Movement + Privilege Escalation (scenario in progress): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/03-lateral-movement",
+      "enabled": true,
+      "links": [
+        {
+          "label": "Scenario 03 — Lateral Movement + Privilege Escalation",
+          "url": "https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/03-lateral-movement"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1021.004",
+      "score": 2,
+      "color": "#8ec843",
+      "comment": "Scenario 01 — SSH Brute Force + Unauthorized Access (complete scenario): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/01-brute-force-ssh; Scenario 03 — Lateral Movement + Privilege Escalation (scenario in progress): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/03-lateral-movement",
+      "enabled": true,
+      "links": [
+        {
+          "label": "Scenario 01 — SSH Brute Force + Unauthorized Access",
+          "url": "https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/01-brute-force-ssh"
+        },
+        {
+          "label": "Scenario 03 — Lateral Movement + Privilege Escalation",
+          "url": "https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/03-lateral-movement"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1036",
+      "score": 1,
+      "color": "#fcdf4f",
+      "comment": "Scenario 02 — Phishing Email + Malware Execution (scenario in progress): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware",
+      "enabled": true,
+      "links": [
+        {
+          "label": "Scenario 02 — Phishing Email + Malware Execution",
+          "url": "https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1041",
+      "score": 1,
+      "color": "#fcdf4f",
+      "comment": "Scenario 02 — Phishing Email + Malware Execution (scenario in progress): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware",
+      "enabled": true,
+      "links": [
+        {
+          "label": "Scenario 02 — Phishing Email + Malware Execution",
+          "url": "https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1046",
+      "score": 1,
+      "color": "#fcdf4f",
+      "comment": "Scenario 03 — Lateral Movement + Privilege Escalation (scenario in progress): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/03-lateral-movement",
+      "enabled": true,
+      "links": [
+        {
+          "label": "Scenario 03 — Lateral Movement + Privilege Escalation",
+          "url": "https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/03-lateral-movement"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 1,
+      "color": "#fcdf4f",
+      "comment": "Scenario 02 — Phishing Email + Malware Execution (scenario in progress): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware",
+      "enabled": true,
+      "links": [
+        {
+          "label": "Scenario 02 — Phishing Email + Malware Execution",
+          "url": "https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1071.001",
+      "score": 1,
+      "color": "#fcdf4f",
+      "comment": "Scenario 02 — Phishing Email + Malware Execution (scenario in progress): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware",
+      "enabled": true,
+      "links": [
+        {
+          "label": "Scenario 02 — Phishing Email + Malware Execution",
+          "url": "https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1082",
+      "score": 2,
+      "color": "#8ec843",
+      "comment": "Scenario 01 — SSH Brute Force + Unauthorized Access (complete scenario): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/01-brute-force-ssh",
+      "enabled": true,
+      "links": [
+        {
+          "label": "Scenario 01 — SSH Brute Force + Unauthorized Access",
+          "url": "https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/01-brute-force-ssh"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1110.001",
+      "score": 2,
+      "color": "#8ec843",
+      "comment": "Scenario 01 — SSH Brute Force + Unauthorized Access (complete scenario): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/01-brute-force-ssh",
+      "enabled": true,
+      "links": [
+        {
+          "label": "Scenario 01 — SSH Brute Force + Unauthorized Access",
+          "url": "https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/01-brute-force-ssh"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1136.001",
+      "score": 2,
+      "color": "#8ec843",
+      "comment": "Scenario 01 — SSH Brute Force + Unauthorized Access (complete scenario): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/01-brute-force-ssh",
+      "enabled": true,
+      "links": [
+        {
+          "label": "Scenario 01 — SSH Brute Force + Unauthorized Access",
+          "url": "https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/01-brute-force-ssh"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1548.003",
+      "score": 1,
+      "color": "#fcdf4f",
+      "comment": "Scenario 03 — Lateral Movement + Privilege Escalation (scenario in progress): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/03-lateral-movement",
+      "enabled": true,
+      "links": [
+        {
+          "label": "Scenario 03 — Lateral Movement + Privilege Escalation",
+          "url": "https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/03-lateral-movement"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.001",
+      "score": 1,
+      "color": "#fcdf4f",
+      "comment": "Scenario 02 — Phishing Email + Malware Execution (scenario in progress): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware",
+      "enabled": true,
+      "links": [
+        {
+          "label": "Scenario 02 — Phishing Email + Malware Execution",
+          "url": "https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#8ec843"
+    ],
+    "minValue": 0,
+    "maxValue": 2
+  },
+  "legendItems": [
+    {
+      "label": "Complete scenario",
+      "color": "#8ec843"
+    },
+    {
+      "label": "Scenario in progress",
+      "color": "#fcdf4f"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "source",
+      "value": "https://github.com/nicomagne977/SOC-Analyst-Lab/blob/master/README.md"
+    }
+  ],
+  "links": [
+    {
+      "label": "SOC Analyst Lab",
+      "url": "https://github.com/nicomagne977/SOC-Analyst-Lab"
+    }
+  ],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false,
+  "selectVisibleTechniques": false
+}
