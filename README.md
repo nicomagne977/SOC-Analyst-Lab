@@ -12,6 +12,17 @@ A hands-on home lab simulating real-world security incidents to develop SOC anal
 
 **Legend** — ✅ Complete: attack reproduction + logs + detection rule + investigation queries + NIST incident report · 🚧 In progress: some artifacts still missing (✅ present · 🟡 partial · ❌ missing). Technique IDs link to [attack.mitre.org](https://attack.mitre.org/). Definition of done: [notes/scenario-definition-of-done.md](notes/scenario-definition-of-done.md).
 
+## ATT&CK Coverage
+
+[**Open the coverage layer in ATT&CK Navigator**](https://mitre-attack.github.io/attack-navigator/#layerURL=https%3A%2F%2Fraw.githubusercontent.com%2Fnicomagne977%2FSOC-Analyst-Lab%2Fmaster%2Fmitre%2Flayer.json) — every technique covered by the lab, coloured by scenario status: 🟩 complete scenario · 🟨 scenario in progress only. Hover a technique to see which scenario covers it.
+
+The layer [`mitre/layer.json`](mitre/layer.json) is generated from the *Scenarios* table above (Python standard library only). Regenerate it after editing the table:
+
+```bash
+python3 tools/build_navigator_layer.py          # rewrite mitre/layer.json
+python3 tools/build_navigator_layer.py --check  # exit 1 if the layer is out of date
+```
+
 ## Objectives
 
 - Build a functional Security Operations Center (SOC) environment at home

@@ -26,6 +26,7 @@ A scenario is marked **✅ Complete** in the main [README](../README.md) only wh
 
 ### 6. Dashboard
 - [ ] The row in the main README *Scenarios* table is up to date (artifacts + status)
+- [ ] ATT&CK Navigator layer regenerated: `python3 tools/build_navigator_layer.py` (then `--check` passes and `mitre/layer.json` is committed)
 
 ## Roadmap
 
