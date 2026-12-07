@@ -20,7 +20,20 @@
   "hideDisabled": false,
   "techniques": [
     {
-      "techniqueID": "T1003",
+      "techniqueID": "T1003.007",
+      "score": 1,
+      "color": "#fcdf4f",
+      "comment": "Scenario 03 — Lateral Movement + Privilege Escalation (scenario in progress): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/03-lateral-movement",
+      "enabled": true,
+      "links": [
+        {
+          "label": "Scenario 03 — Lateral Movement + Privilege Escalation",
+          "url": "https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/03-lateral-movement"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1003.008",
       "score": 1,
       "color": "#fcdf4f",
       "comment": "Scenario 03 — Lateral Movement + Privilege Escalation (scenario in progress): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/03-lateral-movement",
