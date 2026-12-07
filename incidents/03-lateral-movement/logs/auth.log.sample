@@ -1,0 +1,24 @@
+# Sample auth.log from ubuntu-target (172.16.0.30) — second host of the lab
+# Fictitious lab data. The attacker pivots from ubuntu-victim (172.16.0.20) with john's reused password.
+
+# Normal activity before the incident (must not raise any scenario 03 alert)
+May 28 15:41:07 ubuntu-target sshd[1904]: Accepted publickey for admin from 172.16.0.5 port 50112 ssh2: ED25519 SHA256:Yb3kq0lH7c1Zp9sX2mVfR4tN8wQe6uJdA5gK1oLrB0s
+May 28 15:41:07 ubuntu-target sshd[1904]: pam_unix(sshd:session): session opened for user admin by (uid=0)
+May 28 15:42:30 ubuntu-target sudo[1950]:    admin : TTY=pts/0 ; PWD=/home/admin ; USER=root ; COMMAND=/usr/bin/apt update
+May 28 15:44:12 ubuntu-target sudo[1977]:    admin : TTY=pts/0 ; PWD=/var/log ; USER=root ; COMMAND=/usr/bin/find /var/log -name *.gz -mtime +30 -delete
+May 28 15:45:01 ubuntu-target CRON[1990]: pam_unix(cron:session): session opened for user root by (uid=0)
+
+# [2] Lateral movement: SSH login from the compromised host right after the scan (T1021.004)
+May 28 16:03:41 ubuntu-target sshd[2210]: Accepted password for john from 172.16.0.20 port 51022 ssh2
+May 28 16:03:41 ubuntu-target sshd[2210]: pam_unix(sshd:session): session opened for user john by (uid=0)
+May 28 16:03:41 ubuntu-target systemd-logind[612]: New session 14 of user john.
+
+# [3] Sudo rights enumeration
+May 28 16:04:05 ubuntu-target sudo[2245]:     john : TTY=pts/1 ; PWD=/home/john ; USER=root ; COMMAND=list
+
+# [4] NOPASSWD rule on /usr/bin/find abused to spawn a root shell (GTFOBins, T1548.003)
+May 28 16:04:22 ubuntu-target sudo[2251]:     john : TTY=pts/1 ; PWD=/home/john ; USER=root ; COMMAND=/usr/bin/find / -exec /bin/bash -p ; -quit
+May 28 16:04:22 ubuntu-target sudo[2251]: pam_unix(sudo:session): session opened for user root(uid=0) by john(uid=1001)
+
+# [6] Session closed after exfiltration
+May 28 16:07:58 ubuntu-target sshd[2210]: pam_unix(sshd:session): session closed for user john
