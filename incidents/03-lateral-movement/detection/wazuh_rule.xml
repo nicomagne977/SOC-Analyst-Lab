@@ -1,0 +1,89 @@
+<!-- Wazuh Custom Rules for Lateral Movement + Privilege Escalation Detection -->
+<!-- Place in /var/ossec/etc/rules/local_rules.xml on Wazuh manager -->
+<!-- Patterns tested against ../logs/*.sample with test_wazuh_rule.py -->
+<!-- auditd prerequisites on the monitored hosts: -->
+<!--   -w /etc/shadow -p r -k shadow_read -->
+<!--   -a always,exit -F arch=b64 -S execve -k exec -->
+
+<group name="syslog,lateral_movement,privilege_escalation,">
+
+  <!-- Stage 1 — Discovery: TCP SYN from an internal (RFC 1918) host blocked by UFW -->
+  <rule id="100301" level="3">
+    <regex type="pcre2">\[UFW BLOCK\] .*SRC=(10\.\d+|172\.(1[6-9]|2\d|3[01])|192\.168)\.\d+\.\d+ .*PROTO=TCP .*\bSYN\b</regex>
+    <description>Internal host probing a closed TCP port</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+  </rule>
+
+  <!-- Stage 1 — Internal port scan: 10 blocked SYN from the same internal host within 20s -->
+  <rule id="100302" level="10" frequency="10" timeframe="20">
+    <if_matched_sid>100301</if_matched_sid>
+    <same_source_ip />
+    <description>Internal port scan from $(srcip) — possible discovery before lateral movement</description>
+    <mitre>
+      <id>T1046</id>
+      <id>T1018</id>
+    </mitre>
+  </rule>
+
+  <!-- Stage 2 — Lateral movement: successful SSH login from the host that just scanned us -->
+  <rule id="100303" level="13" timeframe="600">
+    <if_matched_sid>100302</if_matched_sid>
+    <regex type="pcre2">sshd\[\d+\]: Accepted (password|publickey|keyboard-interactive/pam) for \S+ from \S+ port \d+</regex>
+    <same_source_ip />
+    <description>CRITICAL: SSH login from $(srcip) right after an internal port scan — lateral movement</description>
+    <mitre>
+      <id>T1021.004</id>
+    </mitre>
+  </rule>
+
+  <!-- Stage 3 — Sudo rights enumeration (sudo -l), usual first step before abusing a NOPASSWD rule -->
+  <rule id="100304" level="5">
+    <regex type="pcre2">sudo\[\d+\]:\s+\S+ : .*; COMMAND=list$</regex>
+    <description>Sudo privileges listed (sudo -l)</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+  </rule>
+
+  <!-- Stage 3 — NOPASSWD rule abused: binary run with sudo used to spawn a shell (GTFOBins) -->
+  <rule id="100305" level="12">
+    <regex type="pcre2">sudo\[\d+\]:\s+\S+ : .*USER=root ; COMMAND=\S*/(find\s.*-exec|vim?\s.*-c\s*'?:?!|awk\s.*system\(|env)\s*\S*/(ba|da|z)?sh\b</regex>
+    <description>CRITICAL: Sudo rule abused to spawn a root shell (GTFOBins)</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+  </rule>
+
+  <!-- Stage 4 — /etc/shadow read by a process that is not part of normal authentication -->
+  <rule id="100306" level="12">
+    <regex type="pcre2">type=SYSCALL .*success=yes .*exe="(?!/usr/sbin/sshd"|/usr/sbin/unix_chkpwd"|/usr/bin/passwd"|/usr/sbin/chpasswd")[^"]+" key="shadow_read"</regex>
+    <description>/etc/shadow read by an unexpected process — password hash dumping</description>
+    <mitre>
+      <id>T1003.008</id>
+    </mitre>
+  </rule>
+
+  <!-- Stage 4 — Raw read of another process memory through /proc/PID/mem -->
+  <rule id="100307" level="12">
+    <regex type="pcre2">type=EXECVE .*a\d+="(if=)?/proc/\d+/mem"</regex>
+    <description>Process memory read through /proc/PID/mem — credential dumping from memory</description>
+    <mitre>
+      <id>T1003.007</id>
+    </mitre>
+  </rule>
+
+  <!-- Correlation — credential access within 10 minutes after a sudo shell escape -->
+  <rule id="100308" level="15" timeframe="600">
+    <if_matched_sid>100305</if_matched_sid>
+    <if_sid>100306, 100307</if_sid>
+    <description>CRITICAL: Privilege escalation followed by credential dumping — host fully compromised</description>
+    <mitre>
+      <id>T1548.003</id>
+      <id>T1003.007</id>
+      <id>T1003.008</id>
+    </mitre>
+  </rule>
+
+</group>
