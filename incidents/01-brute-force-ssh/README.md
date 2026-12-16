@@ -46,6 +46,7 @@ An attacker discovers an internet-facing SSH server and launches an automated br
 | `logs/auth.log.sample` | Sample auth.log with attack evidence |
 | `detection/elastic_rule.ndjson` | Elastic detection rule to import |
 | `detection/wazuh_rule.xml` | Wazuh custom rule |
+| `detection/sigma_rule.yml` | Portable Sigma detection (tool-agnostic), validated by `tools/check_sigma.py` |
 | `detection/kibana_queries.md` | KQL queries for investigation |
 | `report/incident_report.md` | Full incident report |
 

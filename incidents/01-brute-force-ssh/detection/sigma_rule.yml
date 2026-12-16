@@ -1,0 +1,49 @@
+# Sigma detection for Incident 01 — SSH Brute Force + Unauthorized Access
+# Portable, tool-agnostic. Convert with sigma-cli, e.g.:
+#   sigma convert -t lucene -p ecs_zeek_corelight sigma_rule.yml     # Elastic / Kibana
+#   sigma convert -t splunk sigma_rule.yml                           # Splunk SPL
+# The reference KQL conversions are in kibana_queries.md.
+# Validate the selections against logs/auth.log.sample: python3 ../../../tools/check_sigma.py
+---
+title: SSH Failed Password
+id: 178f57e2-5878-4332-bc64-08d95c972532
+status: experimental
+description: Detects a single failed SSH password authentication. On its own this is noise; the
+    brute-force correlation below turns a burst of these into an alert.
+references:
+    - https://attack.mitre.org/techniques/T1110/001/
+author: SOC Analyst Lab
+date: 2026/12/16
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection:
+        - 'Failed password'
+    condition: selection
+falsepositives:
+    - User repeatedly mistyping their password
+    - Misconfigured service or cron job using stale credentials
+level: low
+tags:
+    - attack.credential_access
+    - attack.t1110.001
+---
+title: SSH Brute Force Attack
+id: 63ef3282-60e1-46da-9417-7cd84f692bc8
+status: experimental
+description: Ten or more failed SSH logins from the same source within 60 seconds — a brute-force
+    attempt in progress.
+correlation:
+    type: event_count
+    rules:
+        - 178f57e2-5878-4332-bc64-08d95c972532
+    group-by:
+        - src_ip
+    timespan: 60s
+    condition:
+        gte: 10
+level: high
+tags:
+    - attack.credential_access
+    - attack.t1110.001

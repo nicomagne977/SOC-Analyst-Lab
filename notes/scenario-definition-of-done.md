@@ -18,6 +18,7 @@ A scenario is marked **✅ Complete** in the main [README](../README.md) only wh
 
 ### 4. Detection
 - [ ] At least one detection rule: `detection/wazuh_rule.xml` and/or `detection/elastic_rule.ndjson`
+- [ ] A portable **Sigma** rule `detection/sigma_rule.yml` (validate with `python3 tools/check_sigma.py`)
 - [ ] Investigation queries in `detection/kibana_queries.md` (KQL, optionally SPL)
 - [ ] Detection logic explained in the README (threshold, correlation)
 
@@ -34,4 +35,4 @@ A scenario is marked **✅ Complete** in the main [README](../README.md) only wh
 |----------|----------------|
 | 01 — SSH Brute Force | Commit `detection/elastic_rule.ndjson` (referenced in the README) |
 | 02 — Phishing + Malware | Attack script in `attack/`, `logs/network_capture.md` |
-| 03 — Lateral Movement | Attack script, move queries to `detection/kibana_queries.md`, incident report |
+| 03 — Lateral Movement | Attack script, move queries to `detection/kibana_queries.md`, incident report, `detection/sigma_rule.yml` |
