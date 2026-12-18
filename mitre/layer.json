@@ -77,9 +77,9 @@
     },
     {
       "techniqueID": "T1036",
-      "score": 1,
-      "color": "#fcdf4f",
-      "comment": "Scenario 02 — Phishing Email + Malware Execution (scenario in progress): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware",
+      "score": 2,
+      "color": "#8ec843",
+      "comment": "Scenario 02 — Phishing Email + Malware Execution (complete scenario): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware",
       "enabled": true,
       "links": [
         {
@@ -90,9 +90,9 @@
     },
     {
       "techniqueID": "T1041",
-      "score": 1,
-      "color": "#fcdf4f",
-      "comment": "Scenario 02 — Phishing Email + Malware Execution (scenario in progress): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware",
+      "score": 2,
+      "color": "#8ec843",
+      "comment": "Scenario 02 — Phishing Email + Malware Execution (complete scenario): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware",
       "enabled": true,
       "links": [
         {
@@ -116,9 +116,9 @@
     },
     {
       "techniqueID": "T1059.001",
-      "score": 1,
-      "color": "#fcdf4f",
-      "comment": "Scenario 02 — Phishing Email + Malware Execution (scenario in progress): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware",
+      "score": 2,
+      "color": "#8ec843",
+      "comment": "Scenario 02 — Phishing Email + Malware Execution (complete scenario): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware",
       "enabled": true,
       "links": [
         {
@@ -129,9 +129,9 @@
     },
     {
       "techniqueID": "T1071.001",
-      "score": 1,
-      "color": "#fcdf4f",
-      "comment": "Scenario 02 — Phishing Email + Malware Execution (scenario in progress): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware",
+      "score": 2,
+      "color": "#8ec843",
+      "comment": "Scenario 02 — Phishing Email + Malware Execution (complete scenario): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware",
       "enabled": true,
       "links": [
         {
@@ -194,9 +194,9 @@
     },
     {
       "techniqueID": "T1566.001",
-      "score": 1,
-      "color": "#fcdf4f",
-      "comment": "Scenario 02 — Phishing Email + Malware Execution (scenario in progress): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware",
+      "score": 2,
+      "color": "#8ec843",
+      "comment": "Scenario 02 — Phishing Email + Malware Execution (complete scenario): https://github.com/nicomagne977/SOC-Analyst-Lab/tree/master/incidents/02-phishing-malware",
       "enabled": true,
       "links": [
         {
