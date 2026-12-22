@@ -31,6 +31,19 @@ Before any incident occurs, ensure:
 | MEDIUM | Suspicious activity, investigation required |
 | LOW | Policy violation, failed attack attempt |
 
+### Build the Timeline
+Merge the collected logs into one timestamped timeline (UTC) before writing the report:
+
+1. Copy the logs into `incidents/<n>/logs/` and describe them in `incidents/<n>/timeline_rules.json`
+   (file, UTC offset, patterns → event, ATT&CK technique, phase).
+2. Run `python3 tools/build_timeline.py <n>` → `incidents/<n>/report/timeline.md`, ready to paste
+   into the *Timeline* section of the report.
+3. `python3 tools/build_timeline.py --check` fails if a timeline no longer matches its logs.
+
+Examples: [scenario 01](../incidents/01-brute-force-ssh/report/timeline.md) ·
+[scenario 02](../incidents/02-phishing-malware/report/timeline.md) ·
+[scenario 03](../incidents/03-lateral-movement/report/timeline.md)
+
 ### Evidence to Collect
 - `auth.log`, `syslog`, `audit.log`
 - Process list at time of incident: `ps aux`

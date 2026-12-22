@@ -24,6 +24,7 @@ A scenario is marked **✅ Complete** in the main [README](../README.md) only wh
 
 ### 5. Report (NIST SP 800-61)
 - [ ] `report/incident_report.md` covers Detection, Analysis (IOCs, timeline, scope), Containment, Eradication & Recovery, Lessons Learned
+- [ ] `report/timeline.md` generated from the sample logs: `timeline_rules.json` + `python3 tools/build_timeline.py <n>` (then `--check` passes)
 
 ### 6. Dashboard
 - [ ] The row in the main README *Scenarios* table is up to date (artifacts + status)

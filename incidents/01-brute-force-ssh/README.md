@@ -26,6 +26,8 @@ An attacker discovers an internet-facing SSH server and launches an automated br
 
 ## Attack Timeline
 
+> Timeline rebuilt from the logs, with ATT&CK techniques and phases: [`report/timeline.md`](report/timeline.md).
+
 ```
 14:32:10  Attacker begins hydra SSH brute force (172.16.0.10 → 172.16.0.20)
 14:32:10  Victim SSH service receives first failed login attempt
@@ -49,6 +51,8 @@ An attacker discovers an internet-facing SSH server and launches an automated br
 | `detection/sigma_rule.yml` | Portable Sigma detection (tool-agnostic), validated by `tools/check_sigma.py` |
 | `detection/kibana_queries.md` | KQL queries for investigation |
 | `report/incident_report.md` | Full incident report |
+| `timeline_rules.json` | Patterns → event, ATT&CK technique and phase used to build the timeline |
+| [`report/timeline.md`](report/timeline.md) | Incident timeline generated from the sample logs by `tools/build_timeline.py` |
 
 ## How to Run This Scenario
 

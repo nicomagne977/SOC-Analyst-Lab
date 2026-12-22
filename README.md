@@ -23,6 +23,17 @@ python3 tools/build_navigator_layer.py          # rewrite mitre/layer.json
 python3 tools/build_navigator_layer.py --check  # exit 1 if the layer is out of date
 ```
 
+## Incident Timelines
+
+Each scenario has a timeline generated from its sample logs: [01](incidents/01-brute-force-ssh/report/timeline.md) · [02](incidents/02-phishing-malware/report/timeline.md) · [03](incidents/03-lateral-movement/report/timeline.md). [`tools/build_timeline.py`](tools/build_timeline.py) (Python standard library only) reads the logs listed in `incidents/<n>/timeline_rules.json`, normalises syslog, ISO 8601 and auditd timestamps to UTC, keeps the lines matched by the rules (event, ATT&CK technique, phase), merges repeated events (scan, brute force, beaconing) and writes `incidents/<n>/report/timeline.md`, ready to paste into the incident report.
+
+```bash
+python3 tools/build_timeline.py           # rebuild every timeline
+python3 tools/build_timeline.py 03        # one scenario
+python3 tools/build_timeline.py --check   # exit 1 if a timeline is out of date
+python3 -m pytest -q                      # tests of the generator (tests/)
+```
+
 ## Objectives
 
 - Build a functional Security Operations Center (SOC) environment at home
@@ -85,7 +96,7 @@ See [lab-setup/setup-guide.md](lab-setup/setup-guide.md) for detailed instructio
 
 Each scenario includes a complete incident report following NIST IR framework:
 - **Detection** — How the incident was identified
-- **Analysis** — IOCs, timeline, scope
+- **Analysis** — IOCs, timeline (generated from the logs: `report/timeline.md`), scope
 - **Containment** — Actions taken to stop the threat
 - **Eradication & Recovery** — Remediation steps
 - **Lessons Learned** — What to improve
@@ -96,6 +107,7 @@ Each scenario includes a complete incident report following NIST IR framework:
 - SIEM query writing (KQL, SPL)
 - Network traffic analysis (pcap)
 - Threat hunting and IOC extraction
+- Log correlation and incident timeline reconstruction
 - Incident response documentation
 - MITRE ATT&CK framework mapping
 

@@ -32,6 +32,8 @@ On May 28, 2026 at approximately 14:37, Wazuh and Elastic SIEM generated high-se
 
 ## 3. Timeline
 
+> Event-by-event timeline generated from the sample logs (with ATT&CK techniques and phases): [timeline.md](timeline.md). The table below adds the detection and response milestones.
+
 | Time | Event |
 |------|-------|
 | 14:32:10 | First failed SSH login from 172.16.0.10 |
