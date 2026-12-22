@@ -1,0 +1,88 @@
+{
+  "title": "Incident 03 — Lateral Movement + Privilege Escalation",
+  "year": 2025,
+  "logs": [
+    {"file": "logs/kern.log.sample", "utc_offset": "+00:00"},
+    {"file": "logs/auth.log.sample", "utc_offset": "+00:00"},
+    {"file": "logs/audit.log.sample", "utc_offset": "+00:00", "clock": "audit"}
+  ],
+  "rules": [
+    {
+      "pattern": "a0=\"nmap\" a1=\"(?P<a1>[^\"]+)\" a2=\"(?P<a2>[^\"]+)\" a3=\"(?P<target>[^\"]+)\"",
+      "event": "Internal network scan launched: `nmap {a1} {a2} {target}`",
+      "technique": ["T1046", "T1018"],
+      "phase": "Discovery",
+      "files": ["logs/audit.log.sample"]
+    },
+    {
+      "pattern": "\\[UFW BLOCK\\].* SRC=(?P<src>172\\.16\\.\\d+\\.\\d+) DST=(?P<dst>\\S+) .*PROTO=TCP .*\\bSYN\\b",
+      "event": "SYN scan from {src}: closed ports of {dst} blocked by UFW",
+      "technique": "T1046",
+      "phase": "Discovery",
+      "files": ["logs/kern.log.sample"],
+      "group_by": ["src", "dst"],
+      "group_window": 20
+    },
+    {
+      "pattern": "a0=\"ssh\" a1=\"(?P<target>[^\"]+)\"",
+      "event": "SSH pivot started: `ssh {target}`",
+      "technique": "T1021.004",
+      "phase": "Lateral Movement",
+      "files": ["logs/audit.log.sample"]
+    },
+    {
+      "pattern": "Accepted password for (?P<user>\\S+) from (?P<ip>\\S+)",
+      "event": "**SSH login as `{user}` from {ip}** (compromised host, reused password)",
+      "technique": "T1021.004",
+      "phase": "Lateral Movement",
+      "files": ["logs/auth.log.sample"]
+    },
+    {
+      "pattern": "sudo\\[\\d+\\]:\\s+(?P<user>\\S+) : .*COMMAND=list$",
+      "event": "`{user}` lists their sudo rights (`sudo -l`)",
+      "technique": "T1548.003",
+      "phase": "Privilege Escalation"
+    },
+    {
+      "pattern": "sudo\\[\\d+\\]:\\s+(?P<user>\\S+) : .*COMMAND=(?P<cmd>/usr/bin/find .*-exec /bin/(?:ba)?sh.*)$",
+      "event": "**NOPASSWD sudo rule abused (GTFOBins): `sudo {cmd}`**",
+      "technique": "T1548.003",
+      "phase": "Privilege Escalation"
+    },
+    {
+      "pattern": "a0=\"/bin/bash\" a1=\"-p\"",
+      "event": "Root shell started (`/bin/bash -p`)",
+      "technique": "T1548.003",
+      "phase": "Privilege Escalation",
+      "files": ["logs/audit.log.sample"]
+    },
+    {
+      "pattern": "auid=(?P<auid>\\d+) uid=0 .*comm=\"(?!sshd\"|unix_chkpwd\"|passwd\"|chpasswd\")(?P<comm>[^\"]+)\" .*key=\"shadow_read\"",
+      "event": "**`/etc/shadow` read as root by `{comm}`** (login uid {auid} = john)",
+      "technique": "T1003.008",
+      "phase": "Credential Access",
+      "files": ["logs/audit.log.sample"]
+    },
+    {
+      "pattern": "a0=\"dd\" a1=\"if=/proc/(?P<pid>\\d+)/mem\" a2=\"of=(?P<out>[^\"]+)\"",
+      "event": "**Memory of process {pid} (sshd) dumped** to `{out}`",
+      "technique": "T1003.007",
+      "phase": "Credential Access",
+      "files": ["logs/audit.log.sample"]
+    },
+    {
+      "pattern": "a0=\"scp\" a1=\"(?P<file>[^\"]+)\" a2=\"(?P<dest>[^\"]+)\"",
+      "event": "**Hashes exfiltrated:** `{file}` copied to `{dest}`",
+      "technique": "T1048",
+      "phase": "Exfiltration",
+      "files": ["logs/audit.log.sample"]
+    },
+    {
+      "pattern": "session closed for user (?P<user>\\S+)",
+      "event": "SSH session of `{user}` closed",
+      "technique": "",
+      "phase": "End of activity",
+      "files": ["logs/auth.log.sample"]
+    }
+  ]
+}
