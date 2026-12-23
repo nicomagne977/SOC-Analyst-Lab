@@ -7,7 +7,7 @@
 | **Severity** | Critical — root on a second host + credential dump |
 | **Difficulty** | Advanced |
 | **Estimated duration** | ~3 h |
-| **Missing** | Reproduction script (`attack/`), queries in `detection/kibana_queries.md` (currently inline below), NIST incident report (`report/incident_report.md`). |
+| **Missing** | Reproduction script (`attack/`), queries in `detection/kibana_queries.md` (currently inline below), NIST incident report (`report/incident_report.md`) — its timeline is ready: [`report/timeline.md`](report/timeline.md). |
 
 > Checklist: [definition of done](../../notes/scenario-definition-of-done.md)
 
@@ -27,6 +27,8 @@ After gaining initial access on a low-privilege user account (from Incident 01 o
 | Credential Access | OS Credential Dumping: /etc/passwd and /etc/shadow | T1003.008 |
 
 ## Attack Flow
+
+> Timestamped timeline of the attack across both hosts, rebuilt from the sample logs: [`report/timeline.md`](report/timeline.md).
 
 ```
 [Attacker on ubuntu-victim as john]
@@ -85,6 +87,8 @@ echo "victim2:password123" | sudo chpasswd
 | `logs/audit.log.sample` | auditd on both hosts: `nmap`/`ssh` on the victim, `/etc/shadow` and `/proc/PID/mem` reads on the target |
 | `detection/wazuh_rule.xml` | Wazuh custom rules (cascade 100301 → 100308) |
 | `detection/test_wazuh_rule.py` | Checks the Wazuh rules against the sample logs (no Wazuh needed) |
+| `timeline_rules.json` | Patterns → event, ATT&CK technique and phase used to build the timeline |
+| [`report/timeline.md`](report/timeline.md) | Incident timeline generated from the sample logs by `tools/build_timeline.py` |
 
 All sample data is fictitious: lab addresses in 172.16.0.0/24, Internet noise and the exfiltration server in documentation ranges (198.51.100.0/24, 203.0.113.0/24).
 

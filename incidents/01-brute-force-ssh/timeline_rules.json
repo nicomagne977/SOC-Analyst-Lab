@@ -1,0 +1,53 @@
+{
+  "title": "Incident 01 — SSH Brute Force + Unauthorized Access",
+  "year": 2025,
+  "logs": [
+    {"file": "logs/auth.log.sample", "utc_offset": "+00:00"}
+  ],
+  "rules": [
+    {
+      "pattern": "Failed password for (?:invalid user )?\\S+ from (?P<ip>\\S+) port",
+      "event": "SSH password guessing from {ip} (`Failed password`)",
+      "technique": "T1110.001",
+      "phase": "Credential Access",
+      "group_by": ["ip"],
+      "group_window": 120
+    },
+    {
+      "pattern": "Accepted password for hacker99 from (?P<ip>\\S+)",
+      "event": "**SSH login with the backdoor account `hacker99` from {ip}**",
+      "technique": "T1136.001",
+      "phase": "Persistence"
+    },
+    {
+      "pattern": "Accepted password for (?P<user>\\S+) from (?P<ip>\\S+)",
+      "event": "**Successful SSH login as `{user}` from {ip}** (weak password guessed)",
+      "technique": "T1021.004",
+      "phase": "Initial Access"
+    },
+    {
+      "pattern": "sudo\\[\\d+\\]: (?P<user>\\S+) : .*COMMAND=(?P<cmd>/usr/bin/id|/bin/uname.*)$",
+      "event": "System discovery as root: `sudo {cmd}`",
+      "technique": "T1082",
+      "phase": "Discovery"
+    },
+    {
+      "pattern": "sudo\\[\\d+\\]: (?P<user>\\S+) : .*COMMAND=/usr/sbin/adduser (?P<account>\\S+)",
+      "event": "**`{user}` creates the account `{account}`** (`sudo adduser`)",
+      "technique": "T1136.001",
+      "phase": "Persistence"
+    },
+    {
+      "pattern": "useradd\\[\\d+\\]: new user: name=(?P<account>[^,]+), UID=(?P<uid>\\d+)",
+      "event": "Account `{account}` created (UID {uid})",
+      "technique": "T1136.001",
+      "phase": "Persistence"
+    },
+    {
+      "pattern": "sudo\\[\\d+\\]: (?P<user>\\S+) : .*COMMAND=/bin/(?:ba)?sh$",
+      "event": "**Root shell opened by `{user}`** (`sudo /bin/bash`)",
+      "technique": "T1548.003",
+      "phase": "Privilege Escalation"
+    }
+  ]
+}
